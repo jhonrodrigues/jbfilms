@@ -1,0 +1,18 @@
+services:
+  cinema:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      DATA_DIR: /data
+      STUDIO_ADMIN_PASSWORD: ${STUDIO_ADMIN_PASSWORD:?Defina a senha no .env}
+      STUDIO_VAULT_KEY: ${STUDIO_VAULT_KEY:?Defina a chave hexadecimal no .env}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      STUDIO_ACTIONS_TOKEN: ${STUDIO_ACTIONS_TOKEN:-}
+    volumes:
+      - cinema_data:/data
+    restart: unless-stopped
+volumes:
+  cinema_data:
