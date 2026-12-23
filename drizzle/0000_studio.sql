@@ -7,3 +7,9 @@ CREATE TABLE studio_jobs(id TEXT PRIMARY KEY, owner TEXT NOT NULL, project TEXT 
 CREATE INDEX studio_jobs_lookup ON studio_jobs(owner,project,target,created);
 --> statement-breakpoint
 CREATE INDEX studio_jobs_spend ON studio_jobs(owner,approved);
+--> statement-breakpoint
+CREATE TABLE studio_character_refs(owner TEXT NOT NULL, target TEXT NOT NULL, job TEXT NOT NULL, role TEXT NOT NULL, source_job TEXT, approved INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL, PRIMARY KEY(owner,job));
+--> statement-breakpoint
+CREATE INDEX studio_character_refs_target ON studio_character_refs(owner,target,created);
+--> statement-breakpoint
+CREATE TABLE studio_character_primary(owner TEXT NOT NULL, target TEXT NOT NULL, job TEXT NOT NULL, PRIMARY KEY(owner,target));

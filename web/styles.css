@@ -8,3 +8,6 @@
 @media(max-width:520px){.topright .credit{display:inline-flex;white-space:normal;line-height:1.35;font-size:12px;max-width:165px;text-align:center}.topright{gap:6px}.topright .button{font-size:12px;padding:6px}.crumb>span{display:none}}
 
 .realistic-cover{height:150px;display:flex;align-items:end;padding:16px;background:linear-gradient(140deg,#25334a,#17151f 65%,#8b6755);font-size:14px;color:#fff}
+
+.studio-dialog{width:min(920px,88vw)}.variant-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;max-height:48vh;overflow:auto;margin-top:16px}.variant-card{background:#1b1b26;border:1px solid #393849;border-radius:12px;overflow:hidden}.variant-card img,.variant-placeholder{width:100%;aspect-ratio:1;object-fit:cover;background:#292836}.variant-placeholder{display:grid;place-items:center;color:#bbb;padding:12px;text-align:center;box-sizing:border-box}.variant-card>div:last-child{padding:12px}.variant-card p{font-size:13px;line-height:1.4}.variant-card .button{margin:3px 3px 0 0}.studio-dialog .asset-actions{display:flex;flex-wrap:wrap;gap:6px}
+dialog:has(.studio-dialog){width:min(960px,calc(100vw - 32px))}.studio-dialog{width:100%}

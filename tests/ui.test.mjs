@@ -9,9 +9,9 @@ test('interface apresenta personagens reais e montagem em MP4',async()=>{
  let storage={getItem:()=>JSON.stringify({projects:[project],active:'p1',view:'work',selectedScene:0}),setItem:()=>{}};
  let fetch=async url=>({ok:true,json:async()=>url.endsWith('bootstrap')?{projects:[structuredClone(project)],version:1,connected:false,limit:180,csrf:'token'}:[]});
  const context={document,localStorage:storage,fetch,structuredClone,window:{},setTimeout,clearTimeout,setInterval,clearInterval,console,Date,Math,Number,String,JSON,URL,Blob,FormData};
- vm.runInNewContext(await readFile(new URL('../web/app.js',import.meta.url),'utf8'),context);await new Promise(r=>setTimeout(r,5));assert.match(root.innerHTML,/Fotos de referência/);assert.match(root.innerHTML,/Usar de outro projeto/);
+ vm.runInNewContext(await readFile(new URL('../web/app.js',import.meta.url),'utf8'),context);await new Promise(r=>setTimeout(r,5));assert.match(root.innerHTML,/Fotos de referência/);assert.match(root.innerHTML,/Usar de outro projeto/);assert.match(root.innerHTML,/Estúdio visual/);
  function click(action,extra={}){events.click({target:{closest:()=>({dataset:{action,...extra}})}})}
- click('step',{step:'0'});assert.match(root.innerHTML,/Filme realista/);
+ click('character-studio',{i:'0'});assert.match(modal.innerHTML,/Gerar 3 opções/);assert.match(modal.innerHTML,/Atualizar versões/);click('step',{step:'0'});assert.match(root.innerHTML,/Filme realista/);
  click('step',{step:'5'});assert.match(root.innerHTML,/Importar MP4/);
  click('step',{step:'6'});assert.match(root.innerHTML,/Montar filme MP4/);
 });
